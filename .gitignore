@@ -1,0 +1,121 @@
+# ==============================================================================
+# Unity Multi-Project .gitignore (Unity 6 / URP / Android / Vuforia Engine)
+# Berlaku untuk root repositori dan sub-proyek (tugasar1/, tugasar2/, tugasar3/)
+# ==============================================================================
+# PENTING UNTUK IMPORT UNITY TANPA ERROR:
+# - JANGAN pernah mengabaikan file *.meta (menjaga GUID & referensi scene/prefab).
+# - JANGAN mengabaikan Packages/manifest.json, Packages/packages-lock.json,
+#   ProjectSettings/*, dan Assets/StreamingAssets/Vuforia/*.
+# - Tarball Vuforia (*.tgz, ~131.9 MiB/proyek) diabaikan agar aman di-push ke
+#   GitHub (< 100 MB/file). Setelah clone, salin com.ptc.vuforia.engine-11.4.4.tgz
+#   ke folder Packages/ proyek sebelum membukanya di Unity (lihat README.md).
+# ==============================================================================
+
+# --- Folder hasil generate Unity (root & sub-proyek 1-level) ---
+/[Ll]ibrary/
+*/[Ll]ibrary/
+/[Tt]emp/
+*/[Tt]emp/
+/[Oo]bj/
+*/[Oo]bj/
+/[Bb]uild/
+*/[Bb]uild/
+/[Bb]uilds/
+*/[Bb]uilds/
+/[Ll]ogs/
+*/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+*/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+*/[Rr]ecordings/
+
+# --- Cache build Android / IL2CPP / Gradle (Unity 6) ---
+/.utmp/
+*/.utmp/
+/.gradle/
+*/.gradle/
+*.apk
+*.aab
+*.obb
+
+# --- Paket tarball lokal Vuforia (> 100 MB batas GitHub) ---
+/*.tgz
+*/Packages/*.tgz
+*/Assets/Editor/Migration/*.tgz
+
+# --- Cache lokal Vuforia Engine ---
+/[Qq][Cc][Aa][Rr]/
+*/[Qq][Cc][Aa][Rr]/
+
+# --- Asset Store Tools (jika terpasang) ---
+/[Aa]ssets/[Aa]sset[Ss]tore[Tt]ools/
+*/[Aa]ssets/[Aa]sset[Ss]tore[Tt]ools/
+
+# --- File IDE & solusi C# yang digenerate otomatis oleh Unity ---
+/*.csproj
+*/*.csproj
+/*.unityproj
+*/*.unityproj
+/*.sln
+*/*.sln
+/*.slnx
+*/*.slnx
+/*.suo
+*/*.suo
+/*.tmp
+*/*.tmp
+/*.user
+*/*.user
+/*.userprefs
+*/*.userprefs
+/*.pidb
+*/*.pidb
+/*.booproj
+*/*.booproj
+/*.svd
+*/*.svd
+/*.pdb
+*/*.pdb
+/*.mdb
+*/*.mdb
+/*.opendb
+*/*.opendb
+/*.VC.db
+*/*.VC.db
+/*.pidb.meta
+*/*.pidb.meta
+/*.pdb.meta
+*/*.pdb.meta
+/*.mdb.meta
+*/*.mdb.meta
+/[Ee]xported[Oo]bj/
+*/[Ee]xported[Oo]bj/
+/.consulo/
+*/.consulo/
+*.unitypackage
+*.app
+/.vs/
+*/.vs/
+/.idea/
+*/.idea/
+/.vscode/
+*/.vscode/
+*.vsconfig
+
+# --- File log crash & sistem ---
+/sysinfo.txt
+*/sysinfo.txt
+crashlytics-build.properties
+*.stackdump
+
+# --- File sistem operasi ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
