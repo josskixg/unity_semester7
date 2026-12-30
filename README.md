@@ -6,7 +6,7 @@
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![ARCore](https://img.shields.io/badge/ARCore-Ground%20Plane-4285F4?logo=google&logoColor=white)
 
-Kumpulan **tiga proyek Augmented Reality (AR) Android** yang dibangun dengan **Unity 6 (`6000.0.85f2`)**, **Universal Render Pipeline (URP `17.0.4`)**, dan **PTC Vuforia Engine (`11.4.4`)**. Setiap sub-folder (`tugasar1`, `tugasar2`, `tugasar3`) adalah **proyek Unity yang berdiri sendiri** dan harus dibuka satu per satu dari Unity Hub.
+Kumpulan **empat proyek Augmented Reality (AR) Android** yang dibangun dengan **Unity 6 (`6000.0.85f2`)**, **Universal Render Pipeline (URP `17.0.4`)**, dan **PTC Vuforia Engine (`11.4.4`)**. Setiap sub-folder (`tugasar1`, `tugasar2`, `tugasar3`, `historiaft`) adalah **proyek Unity yang berdiri sendiri** dan harus dibuka satu per satu dari Unity Hub.
 
 ---
 
@@ -17,12 +17,13 @@ Kumpulan **tiga proyek Augmented Reality (AR) Android** yang dibangun dengan **U
 | [`tugasar1/`](./tugasar1) | Pengenalan dasar Image Target | Image Target (Vuforia database) | `SampleScene.unity` | API 23 |
 | [`tugasar2/`](./tugasar2) | AR edukasi Tata Surya | Multi Image Target + panel deskripsi UI | `SampleScene.unity` | API 23 |
 | [`tugasar3/`](./tugasar3) | Ground Plane 3D & Video AR | Markerless (Ground Plane/ARCore) + runtime Image Target | `Markerless.unity`, `VideoAR.unity` | API 29 |
+| [`historiaft/`](./historiaft) | HISTORIA FT — AR sejarah Fakultas Teknik Untirta | Multi Image Target (4 gedung) + mode tanpa AR | `MenuUtama.unity`, `PindaiMarker.unity`, `Eksplorasi.unity`, `TurSejarah.unity` | API 29 |
 
 ---
 
 ## 🧰 Stack Teknis
 
-Dipakai bersama oleh ketiga proyek (lihat `ProjectSettings/` dan `Packages/manifest.json`):
+Dipakai bersama oleh keempat proyek (lihat `ProjectSettings/` dan `Packages/manifest.json`):
 
 | Komponen | Versi / Konfigurasi |
 | :--- | :--- |
@@ -70,6 +71,17 @@ Dua mode AR dengan UI overlay programatik yang mengikuti `Screen.safeArea`.
 - **Script utama:** `Assets/VideoAR/ArVideoExperience.cs` (~480 baris) menangani seluruh alur di atas: inisialisasi Ground Plane, status sensor, pendaftaran marker runtime, `VideoPlayer`, dan pembuatan UI.
 - **Aset pendukung:** `Assets/TextMesh Pro/`, `Assets/Sources/object_0.glb`.
 
+### 4. `historiaft` — HISTORIA FT
+
+Aplikasi AR pengenalan sejarah Fakultas Teknik Untirta melalui empat lokasi kampus (Aula, Dekanat, Kompleks CoE, dan Letter U).
+
+- **Scene:** `Assets/Scenes/MenuUtama.unity` (utama), `PindaiMarker.unity`, `Eksplorasi.unity`, dan `TurSejarah.unity`.
+- **Fitur:** pindai 4 foto gedung untuk melihat miniatur 3D, dokumentasi, dan narasi otomatis; paspor stempel gedung; tur 14 momen sejarah 1982–2026; kuis; serta mode **Tanpa AR**.
+- **Marker:** `Markers/HISTORIA-FT-Marker.pdf` (versi UAS dua marker: `Markers/HISTORIA-FT-UAS.pdf`).
+- **Script utama:** `Assets/Historia/Scripts/` (`CampusView.cs`, `CampusNarration.cs`, `CampusPassport.cs`, `BuildingDetails.cs`, `HistoriaMenu.cs`, `HistoriaScan.cs`, `HistoriaPage.cs`).
+- **Paket Vuforia:** tarball `Packages/com.ptc.vuforia.engine-11.4.4.tgz` dikelola via **Git LFS** — jalankan `git lfs pull` setelah clone.
+- **Dokumentasi lengkap:** [`historiaft/README.md`](./historiaft/README.md).
+
 ---
 
 ## 🗂️ Struktur Repositori
@@ -86,9 +98,14 @@ ANDROID/
 │   ├── Assets/
 │   ├── Packages/
 │   └── ProjectSettings/
-└── tugasar3/           # Proyek Unity 3
+├── tugasar3/           # Proyek Unity 3
+│   ├── Assets/
+│   ├── Packages/
+│   └── ProjectSettings/
+└── historiaft/         # Proyek Unity 4 (HISTORIA FT)
     ├── Assets/
-    ├── Packages/
+    ├── Markers/
+    ├── Packages/       # Vuforia .tgz via Git LFS
     └── ProjectSettings/
 ```
 
@@ -103,11 +120,11 @@ ANDROID/
    - Modul **Android Build Support** (Android SDK & NDK Tools + OpenJDK) terpasang di versi Unity tersebut.
    - Untuk `tugasar3` mode Markerless: HP Android perlu **Google Play Services for AR (ARCore)**.
 2. **Siapkan Paket Vuforia Engine `11.4.4` (Setelah `git clone`)**
-   - File `com.ptc.vuforia.engine-11.4.4.tgz` (`~131,9 MiB` per proyek) tidak ikut disimpan di Git agar repositori tetap ringan (`~24,6 MiB`) dan lolos batas 100 MB per file di GitHub tanpa Git LFS.
-   - Sebelum membuka proyek di Unity, unduh paket **Vuforia Engine `11.4.4` for Unity** dari PTC Vuforia Developer Portal (atau salin file `com.ptc.vuforia.engine-11.4.4.tgz` lokal yang sudah Anda miliki) ke dalam folder `Packages/com.ptc.vuforia.engine-11.4.4.tgz` di proyek yang ingin dibuka (`tugasar1`, `tugasar2`, atau `tugasar3`).
+   - Untuk `historiaft`, tarball `com.ptc.vuforia.engine-11.4.4.tgz` sudah dikelola via **Git LFS** — jalankan `git lfs pull` di folder proyek.
+   - Untuk `tugasar1`, `tugasar2`, dan `tugasar3`, file `com.ptc.vuforia.engine-11.4.4.tgz` (`~131,9 MiB`) tidak ikut disimpan di Git agar repo tetap ringan. Unduh paket **Vuforia Engine `11.4.4` for Unity** dari PTC Vuforia Developer Portal (atau salin file lokal yang sudah Anda miliki) ke `Packages/com.ptc.vuforia.engine-11.4.4.tgz` di proyek yang ingin dibuka.
 3. **Import**
    - Buka Unity Hub → **Add → Add project from disk**.
-   - Pilih folder **salah satu sub-proyek** (`tugasar1`, `tugasar2`, atau `tugasar3`) — **bukan** folder root `ANDROID/` (root bukan proyek Unity).
+   - Pilih folder **salah satu sub-proyek** (`tugasar1`, `tugasar2`, `tugasar3`, atau `historiaft`) — **bukan** folder root `ANDROID/` (root bukan proyek Unity).
    - Saat pertama dibuka, Unity akan membangun ulang `Library/` dan mengimpor Vuforia dari `Packages/com.ptc.vuforia.engine-11.4.4.tgz`.
 4. **Cek sebelum build**
    - Vuforia License Key ada di `Assets/Resources/VuforiaConfiguration.asset` (dibuka via **Window → Vuforia Configuration**). Key yang sudah terpasang bisa dipakai, tapi sebaiknya ganti dengan key milik akun Vuforia Developer Anda sendiri.
@@ -119,7 +136,7 @@ ANDROID/
 
 1. **File → Build Profiles → Android** (pindahkan platform ke Android bila perlu, bisa via `File → Build Profiles → Switch Platform`).
 2. Pastikan **Player Settings**:
-   - `AndroidMinSdkVersion` sesuai proyek (23 / 23 / 29).
+   - `AndroidMinSdkVersion` sesuai proyek (23 / 23 / 29 / 29).
    - Scripting backend **IL2CPP**.
 3. Klik **Build** (atau **Build And Run** dengan HP terhubung via USB debugging).
 
@@ -129,14 +146,14 @@ ANDROID/
 
 File [`.gitignore`](./.gitignore) dirancang khusus untuk struktur multi-proyek Unity agar **tidak menimbulkan error saat clone/import ulang**:
 
-- **Di-ignore (cache/generate & paket besar):** `Library/`, `Temp/`, `Obj/`, `Build/`, `Builds/`, `Logs/`, `UserSettings/`, `MemoryCaptures/`, `Recordings/`, `.utmp/`, `.gradle/`, `QCAR/`, `*.tgz` (tarball Vuforia `131,9 MiB`), file `.sln`/`.csproj`/IDE, `*.apk`/`*.aab`/`*.obb`.
+- **Di-ignore (cache/generate & paket besar):** `Library/`, `Temp/`, `Obj/`, `Build/`, `Builds/`, `Logs/`, `UserSettings/`, `MemoryCaptures/`, `Recordings/`, `.utmp/`, `.gradle/`, `QCAR/`, file `.sln`/`.csproj`/IDE, `*.apk`/`*.aab`/`*.obb`. Tarball `*.tgz` di-ignore di repo root untuk `tugasar1`–`tugasar3`; `historiaft/.gitignore` mengecualikan tarball Vuforia-nya agar ter-track via **Git LFS**.
 - **Tetap dilacak (WAJIB):**
   - Semua file **`.meta`** → menjaga GUID agar scene, prefab, material, dan script tidak jadi *Missing Script/Missing Reference*.
   - `Packages/manifest.json` dan `Packages/packages-lock.json` → menjaga daftar & versi paket tetap konsisten.
   - `ProjectSettings/` dan seluruh isi `Assets/` (termasuk `StreamingAssets/Vuforia/*.xml` & `*.dat`).
 - Pola folder di-anchor ke root dan satu level sub-proyek (`*/Library/`), jadi folder aset di dalam `Assets/` tidak ikut ter-ignore.
 
-> 💡 **Ukuran Repo di GitHub:** Karena tarball Vuforia (`*.tgz`) tidak ikut di-push, seluruh repositori (gabungan `tugasar1`, `tugasar2`, `tugasar3`) hanya berukuran sekitar **`24,6 MiB`** dan seluruh file berada di bawah `10 MiB`, sehingga langsung aman untuk `git push` ke 1 repo GitHub tanpa Git LFS.
+> 💡 **Catatan LFS:** `historiaft` menyimpan tarball Vuforia (`~131,9 MiB`) via Git LFS (`git lfs pull` setelah clone); `tugasar1`–`tugasar3` tidak menyertakan tarball tersebut.
 
 ---
 
@@ -146,7 +163,7 @@ File [`.gitignore`](./.gitignore) dirancang khusus untuk struktur multi-proyek U
 | :--- | :--- | :--- |
 | **Missing Script / Missing (Mono Script)** | File `.meta` tidak ikut ter-clone atau script di-ignore | Pastikan `.meta` dilacak; `git status` tidak boleh menampilkan `.meta` sebagai ignored |
 | Material **pink/magenta** | Shader URP tidak ditemukan | Pastikan paket URP terpasang dan `ProjectSettings/GraphicsSettings.asset` merujuk URP asset |
-| **Vuforia Engine not found** | Tarball `Packages/*.tgz` belum disalin setelah clone | Salin `com.ptc.vuforia.engine-11.4.4.tgz` ke folder `Packages/` proyek lalu buka ulang di Unity |
+| **Vuforia Engine not found** | Tarball `Packages/*.tgz` belum disalin/diunduh setelah clone | Untuk `historiaft` jalankan `git lfs pull`; untuk proyek lain salin `com.ptc.vuforia.engine-11.4.4.tgz` ke folder `Packages/` lalu buka ulang di Unity |
 | Ground Plane tidak jalan (`tugasar3`) | Perangkat tanpa ARCore / Anchors tidak didukung | Pasang **Google Play Services for AR** dan beri izin kamera |
 | Video AR tidak muncul | `MarkerBangunan.png` tidak *Read/Write Enabled* atau clip hilang | Set Texture Type Read/Write Enabled; pastikan `VideoBangunan.mp4` ada di `Assets/VideoAR/Resources/` |
 | Proyek error setelah pindah versi Unity | `Library/` stale | Tutup Unity, hapus folder `Library/`, buka proyek lagi |
@@ -156,4 +173,4 @@ File [`.gitignore`](./.gitignore) dirancang khusus untuk struktur multi-proyek U
 
 ## 📄 Catatan
 
-Repositori ini berisi proyek pembelajaran/praktikum AR. Aset model planet dan Vuforia database berasal dari sumber masing-masing; periksa lisensinya sebelum dipublikasikan ulang.
+Repositori ini berisi proyek pembelajaran/praktikum AR, termasuk HISTORIA FT untuk pengenalan sejarah Fakultas Teknik Untirta. Aset model planet, model KayKit, dan Vuforia database berasal dari sumber masing-masing; periksa lisensinya sebelum dipublikasikan ulang.
